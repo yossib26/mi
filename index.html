@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>חישוב עלות טרייד-אין | Mi-il</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <div class="hero__logo" aria-label="Xiaomi logo">
+          <span class="brand-mark">mi</span>
+        </div>
+        <p class="eyebrow">Mi-il Trade-In</p>
+        <h1>חשב עלות מכשיר לטרייד-אין</h1>
+        <p>בחר יצרן, דגם ומצב כדי לקבל הערכת מחיר מהירה ומקצועית. מבוסס על עקרונות העמוד של Bug.</p>
+      </div>
+    </header>
+
+    <section class="calculator-card" aria-labelledby="calculator-title">
+      <div class="calculator-header">
+        <h2 id="calculator-title">מחשבון טרייד-אין</h2>
+        <p>הזן את פרטי המכשיר וקבל הצעת מחיר ראשונית.</p>
+      </div>
+
+      <form id="tradein-form" class="calculator-form">
+        <div class="row-group">
+          <div class="field-group">
+            <label for="brand">יצרן</label>
+            <select id="brand" name="brand" required>
+              <option value="">בחר יצרן</option>
+              <option value="apple">Apple</option>
+              <option value="samsung">Samsung</option>
+              <option value="xiaomi">Xiaomi</option>
+              <option value="huawei">Huawei</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="model">דגם</label>
+            <select id="model" name="model" required disabled>
+              <option value="">בחר דגם</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="storage">אחסון</label>
+            <select id="storage" name="storage" required>
+              <option value="64">64GB</option>
+              <option value="128">128GB</option>
+              <option value="256">256GB</option>
+              <option value="512">512GB</option>
+              <option value="1024">1TB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <p class="toggle-label">הפעלה</p>
+          <div class="choice-buttons" data-name="power">
+            <button type="button" class="choice-button active" data-value="on">דלוק</button>
+            <button type="button" class="choice-button" data-value="off">כבוי</button>
+          </div>
+          <input type="hidden" id="power" name="power" value="on" />
+        </div>
+
+        <div class="toggle-group">
+          <p class="toggle-label">מצב מסך</p>
+          <div class="choice-buttons" data-name="screenCrack">
+            <button type="button" class="choice-button active" data-value="intact">תקין</button>
+            <button type="button" class="choice-button" data-value="cracked">סדוק</button>
+          </div>
+          <input type="hidden" id="screenCrack" name="screenCrack" value="intact" />
+        </div>
+
+        <div class="toggle-group">
+          <p class="toggle-label">מצב גב</p>
+          <div class="choice-buttons" data-name="backCrack">
+            <button type="button" class="choice-button active" data-value="intact">תקין</button>
+            <button type="button" class="choice-button" data-value="cracked">סדוק</button>
+          </div>
+          <input type="hidden" id="backCrack" name="backCrack" value="intact" />
+        </div>
+
+        <label for="condition">מצב המכשיר</label>
+        <select id="condition" name="condition" required>
+          <option value="excellent">מצוין</option>
+          <option value="good">טוב</option>
+          <option value="fair">סביר</option>
+          <option value="poor">פגום</option>
+        </select>
+
+        <label for="functionality">תפקוד המכשיר</label>
+        <select id="functionality" name="functionality" required>
+          <option value="full">פועל במלואו</option>
+          <option value="minor">חסרים שפיצים קלים</option>
+          <option value="screen">מסך סדוק/פגום</option>
+          <option value="notWorking">לא נדלק / לא עובד</option>
+        </select>
+
+        <button type="submit" class="primary-button">חשב הצעה</button>
+      </form>
+
+      <div id="result" class="result-panel" hidden>
+        <p class="result-label">הערכת מחיר:</p>
+        <p id="price" class="result-price">₪0</p>
+        <p id="result-note" class="result-note">זו הערכת מחיר ראשונית בלבד. המחיר הסופי ייקבע לאחר בדיקה פיזית.</p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article>
+        <h3>איך זה עובד?</h3>
+        <ol>
+          <li>בחר יצרן ודגם.</li>
+          <li>ציין מצב והפעלה.</li>
+          <li>קבל מחיר משוער.</li>
+          <li>הצעה סופית תתקבל לאחר בדיקה במעמד הטרייד-אין.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>הערות חשובות</h3>
+        <ul>
+          <li>לא מתקבלות מכשירים שלא נדלקים או לא עובדים.</li>
+          <li>ב-iPhone יש לוודא ש-Find My כובה.</li>
+          <li>המחיר הסופי תלוי במצב הסוללה, מסך, וכולי.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
